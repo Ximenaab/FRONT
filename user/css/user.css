@@ -1,0 +1,103 @@
+:root{
+  --violeta:#4B2473;
+  --mostaza:#F2B90C;
+  --bg:#faf7ff;
+}
+
+body{ background:var(--bg); }
+
+.app-navbar{
+  background: var(--violeta);
+}
+
+.app-hero{
+  background: linear-gradient(135deg, #4B2473 0%, #7a4fb1 100%);
+}
+
+/* Tarjetas de producto */
+.product-card .card{
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.product-card .card:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.12);
+}
+.product-card .price{
+  color: var(--violeta);
+  font-weight: 700;
+}
+.btn-mostaza{
+  background: var(--mostaza);
+  border: none;
+  color: #3a2600;
+  font-weight: 700;
+}
+.btn-mostaza:hover{
+  filter: brightness(.95);
+}
+
+/* Carrito flotante */
+.cart-panel{
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: min(420px, 94vw);
+  max-height: 78vh;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1070;
+}
+.cart-panel.hidden{ display: none; }
+.cart-head{
+  background: var(--violeta);
+  color: #fff;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cart-items{
+  padding: 12px;
+  overflow: auto;
+  max-height: 52vh;
+}
+.cart-item{
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+.cart-item + .cart-item{ margin-top: 8px; }
+.cart-item img{
+  width: 64px; height: 64px; object-fit: cover; border-radius: 10px;
+}
+.cart-foot{
+  padding: 12px;
+  border-top: 1px solid #eee;
+  background: #fff;
+}
+
+/* Badges y controles */
+.badge-cat{
+  background: #eee;
+  color: #333;
+}
+
+/* Utilidades */
+.text-truncate-2{
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

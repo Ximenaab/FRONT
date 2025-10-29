@@ -1,0 +1,29 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Gestión de Pedidos</h1>
+  <button class="btn btn-dark" id="addPedidoBtn">+ Nuevo Pedido</button>
+</div>
+
+<table class="table table-striped align-middle">
+  <thead class="table-dark">
+    <tr><th>ID</th><th>Cliente</th><th>Fecha</th><th>Estado</th><th>Total</th><th>Acciones</th></tr>
+  </thead>
+  <tbody id="tablaPedidos"></tbody>
+</table>
+
+<!-- Modal -->
+<div class="modal fade" id="modalPedido" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Nuevo Pedido</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <form id="formPedido">
+        <input class="form-control mb-2" placeholder="Nombre del cliente" id="pedCliente">
+        <input class="form-control mb-2" placeholder="Fecha (AAAA-MM-DD)" id="pedFecha">
+        <input class="form-control mb-2" placeholder="Total $" id="pedTotal" type="number">
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+      <button class="btn btn-dark" id="guardarPedido">Guardar</button>
+    </div>
+  </div></div>
+</div>

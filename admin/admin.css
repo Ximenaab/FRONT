@@ -1,0 +1,158 @@
+:root {
+  --color-primary: #4B2473;
+  --color-secondary: #F2B90C;
+  --color-accent: #F2A20C;
+  --color-dark: #8C3503;
+  --color-white: #ffffff;
+  --color-light-gray: #f8f8f8;
+  --color-text: #333333;
+  --font-primary: 'Poppins', sans-serif;
+  --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 8px 25px rgba(75, 36, 115, 0.15);
+  --border-radius: 15px;
+  --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --gradient-primary: linear-gradient(135deg, var(--color-primary), var(--color-dark));
+  --gradient-accent: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+}
+
+body {
+  background-color: var(--color-light-gray);
+  color: var(--color-text);
+  font-family: var(--font-primary);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--gradient-primary);
+  color: var(--color-white);
+  width: 260px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: 2rem 1rem;
+  box-shadow: var(--shadow-medium);
+}
+
+.logo {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--color-secondary);
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  color: var(--color-white);
+  font-weight: 500;
+  padding: 10px 15px;
+  border-radius: var(--border-radius);
+  display: block;
+  margin-bottom: 8px;
+  transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--gradient-accent);
+  color: #fff;
+  transform: translateX(5px);
+  box-shadow: var(--shadow-light);
+}
+
+.logout-btn {
+  display: block;
+  text-align: center;
+  margin-top: 2rem;
+  padding: 10px 0;
+  background: transparent;
+  border: 1px solid #fff;
+  border-radius: var(--border-radius);
+  color: #fff;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.logout-btn:hover {
+  background: #fff;
+  color: var(--color-primary);
+}
+
+.content {
+  flex-grow: 1;
+  background: var(--color-light-gray);
+  padding: 2rem;
+}
+
+h1, h2, h3 {
+  font-family: 'Poppins', sans-serif;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.table th {
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+
+.btn-dark {
+  background: var(--gradient-primary);
+  border: none;
+  color: #fff;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+}
+
+.btn-dark:hover {
+  background: var(--gradient-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.card {
+  border: none;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+  padding: 1rem;
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+.logo-img {
+  width: 90px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+.logo-text {
+  font-family: 'Poppins', sans-serif;
+  color: var(--color-secondary);
+  font-size: 1.2rem;
+}
+/* Estructura del admin: ajusta los tamaños a lo que uses */
+.admin-grid{
+  display: grid;
+  grid-template-columns: 260px 1fr 320px; /* sidebar | centro | inspector */
+  gap: 24px;
+}
+
+/* Las vistas se muestran/ocultan */
+.app-view{ display:none; }
+.app-view.active{ display:block; }
+
+/* ❗ Fuerza que las vistas vayan SIEMPRE a la columna CENTRAL */
+.admin-grid .app-view{
+  grid-column: 2 / 3;
+}
+
+/* Opcional: evita que el inspector tape clics por z-index raros */
+.inspector{ position: relative; z-index: 1; }
